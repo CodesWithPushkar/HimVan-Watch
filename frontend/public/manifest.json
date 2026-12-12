@@ -1,0 +1,9 @@
+{
+  "name": "HimVan Watch Field PWA",
+  "short_name": "HimVan Field",
+  "description": "Offline-capable forest ranger verification app for Uttarakhand",
+  "start_url": "/field",
+  "display": "standalone",
+  "background_color": "#04060c",
+  "theme_color": "#34d399"
+}

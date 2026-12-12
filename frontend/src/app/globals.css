@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Himalayan Pine Slate & Forest Canopy Palette */
+  --bg-void: #06100c;
+  --bg-primary: #091712;
+  --bg-secondary: #0f221b;
+  --bg-panel: rgba(9, 23, 18, 0.86);
+  --border-primary: rgba(52, 211, 153, 0.22);
+  --border-secondary: rgba(255, 255, 255, 0.08);
+  --hover-accent: rgba(52, 211, 153, 0.14);
+
+  /* HimVan Watch Core Accents */
+  --fire-primary: #ff5a1f;
+  --forest-primary: #34d399;
+  --warning-primary: #fbbf24;
+  --info-primary: #38bdf8;
+  --danger-primary: #ef4444;
+
+  /* Compatibility tokens */
+  --gold-primary: #34d399;
+  --gold-light: #6ee7b7;
+  --cyan-primary: #38bdf8;
+  --text-primary: #ecfdf5;
+  --text-secondary: #a7f3d0;
+  --text-muted: #6ee7b7;
+  --text-heading: #ffffff;
+}
+
+html,
+body {
+  background: radial-gradient(circle at 50% 20%, #0d241b 0%, #06100c 75%);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.glass-panel {
+  background: linear-gradient(155deg, rgba(11, 28, 22, 0.90) 0%, rgba(7, 17, 13, 0.86) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-primary);
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(167, 243, 208, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
