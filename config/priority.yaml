@@ -1,0 +1,36 @@
+# Priority Engine, Alert Budgets, Escalation, and Notifications
+weights:
+  confidence: 0.25
+  severity: 0.20
+  ecological_value: 0.15
+  threat_context: 0.10
+  persistence_recurrence: 0.10
+  urgency_recency: 0.10
+  verification_feasibility: 0.10
+
+daily_top_k_per_division: 10
+
+budget:
+  max_felling_alerts_per_ranger_per_day: 10
+  fires_bypass_budget: true
+
+deduplication:
+  min_iou: 0.50
+  max_distance_m: 500.0
+  window_days: 7
+
+escalation:
+  fire_ack_hours: 2.0
+  felling_ack_hours: 24.0
+  max_level: 3
+
+assignment:
+  max_active_alerts_per_ranger: 15
+  prefer_road_distance: true
+
+notifications:
+  evidence_min_score: 40.0
+  immediate_felling_min_score: 75.0
+  daily_brief_ist_hour: 7
+  daily_brief_ist_minute: 0
+  llm_summariser_enabled: false

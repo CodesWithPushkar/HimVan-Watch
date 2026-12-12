@@ -1,0 +1,45 @@
+# Uttarakhand AOI & Pilot Zones (all coordinates WGS84 lon/lat)
+region:
+  name: Uttarakhand
+  country: India
+  crs_metric: "EPSG:32644"   # UTM Zone 44N
+  bbox: [77.5, 28.7, 81.1, 31.5]   # [west, south, east, north] for API queries only
+  default_center: [79.0, 30.1]
+  fly_to_height_m: 450000
+  fly_to_pitch_deg: -45
+
+pilot_zones:
+  pilot_a_fire_pine:
+    name: "Pilot A — Chir-Pine Fire Belt"
+    districts: ["Pauri Garhwal", "Almora", "Nainital"]
+    bbox: [78.45, 29.20, 80.05, 30.25]
+    demo_window_km: 60
+    fire_season_months: [2, 3, 4, 5, 6]
+    dominant_forest: "chir_pine"
+  pilot_b_felling_sal:
+    name: "Pilot B — Bhabar/Terai Sal Belt"
+    districts: ["Dehradun", "Haridwar", "Nainital-Terai"]
+    bbox: [77.75, 29.15, 79.45, 30.40]
+    demo_window_km: 60
+    dominant_forest: "sal_bhabar_terai"
+
+terrain_rules:
+  snow_elevation_m: 2600
+  snow_months: [11, 12, 1, 2, 3, 4]
+  monsoon_months: [6, 7, 8, 9]
+  steep_slope_deg: 45.0
+  min_illumination_cos_i: 0.30
+  pine_elevation_min_m: 800
+  pine_elevation_max_m: 1900
+
+static_grid:
+  ml_resolution_m: 30
+  s2_resolution_m: 10
+  worldcover_tree_class: 10
+  worldcover_shrub_class: 20
+  worldcover_grass_class: 30
+  worldcover_crop_class: 40
+  worldcover_built_class: 50
+  worldcover_bare_class: 60
+  worldcover_snow_class: 70
+  worldcover_water_class: 80

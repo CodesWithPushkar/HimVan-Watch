@@ -1,0 +1,20 @@
+"""Phase 6 optional Prithvi-EO-2.0 TerraTorch fine-tune config (never on demo path)."""
+seed_everything: 42
+model:
+  class_path: terratorch.tasks.SemanticSegmentationTask
+  init_args:
+    model_factory: EncoderDecoderFactory
+    model_args:
+      backbone: prithvi_eo_v2_300
+      backbone_pretrained: true
+      decoder: UperNetDecoder
+      num_classes: 2
+    loss: dice
+    lr: 1.0e-4
+data:
+  class_path: terratorch.datamodules.GenericNonGeoSegmentationDataModule
+  init_args:
+    batch_size: 4
+    num_workers: 2
+    img_grep: "*_chip.tif"
+    label_grep: "*_mask.tif"

@@ -1,0 +1,85 @@
+# Module M1 (Fire Detection & Tracking), M2 (Spread Nowcast), M3 (Risk Forecast)
+firms:
+  day_range: 1
+  poll_interval_min: 15
+  rate_limit_transactions_per_10min: 5000
+  sources_priority:
+    - VIIRS_NOAA20_NRT
+    - VIIRS_SNPP_NRT
+    - VIIRS_NOAA21_NRT
+    - MODIS_NRT
+
+forest_likelihood:
+  radius_m: 375
+  base_score: 0.50
+  tree_shrub_grass_bonus: 0.25
+  cropland_heavy_threshold: 0.60
+  cropland_heavy_penalty: -0.35
+  builtup_penalty: -0.40
+  protected_area_bonus: 0.20
+  high_conf_bonus: 0.15
+  nominal_conf_bonus: 0.05
+  low_conf_penalty: -0.20
+  low_frp_mw_threshold: 1.0
+  low_frp_penalty: -0.15
+  persistence_radius_km: 1.0
+  persistence_window_h: 24
+  persistence_bonus: 0.15
+  min_keep_threshold: 0.25
+
+clustering:
+  lookback_hours: 48
+  eps_km: 1.0
+  min_samples: 1
+  merge_gap_hours: 48
+  match_open_event_km: 2.0
+  large_event_min_pixels: 3
+  active_hours: 24
+  contained_hours: 72
+
+burn_scar:
+  pre_window_days_start: 45
+  pre_window_days_end: 3
+  min_post_delay_days: 3
+  min_area_ha: 0.5
+  dnbr_thresholds:
+    low: 0.10
+    mod_low: 0.27
+    mod_high: 0.44
+    high: 0.66
+  radar_vh_fallback_db: -1.5
+
+spread_m2:
+  grid_resolution_m: 30
+  bbox_pad_km: 10.0
+  max_cells_per_side: 20000
+  horizons_h: [1, 3, 6]
+  ros0_m_per_min:
+    pine: 3.0
+    broadleaf: 1.0
+    shrub_grass: 4.0
+    other: 0.3
+  slope_uphill_max_mult: 8.0
+  slope_downhill_min_mult: 0.2
+  slope_scale_deg: 10.0
+  wind_k: 0.04
+  wind_min_mult: 0.3
+  dry_mult_min: 0.5
+  dry_mult_max: 1.5
+  min_fires_for_refit: 10
+  disclaimer: "Scenario estimate, not a certainty."
+
+risk_m3:
+  cell_size_km: 1.0
+  horizons_d: [1, 2, 3]
+  negative_sample_ratio: 20
+  spatial_block_km: 25.0
+  lgbm_params:
+    n_estimators: 1500
+    learning_rate: 0.03
+    num_leaves: 63
+    min_data_in_leaf: 200
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+  top_k_percent_area: 10.0
+  conformal_alpha: 0.10

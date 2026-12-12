@@ -1,0 +1,8 @@
+# Disk Budget & Data Retention
+storage:
+  max_store_gb: 50.0
+  raw_chip_retention_days: 30
+  cog_retention_days: 90
+  keep_verified_evidence_permanently: true
+  backup_dir: "./data/backups"
+  backup_keep_days: 14

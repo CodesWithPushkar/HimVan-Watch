@@ -1,0 +1,39 @@
+# Automation Layer: Retries, Circuit Breakers, Self-Improvement, and Human Boundaries
+retries:
+  max_attempts: 3
+  backoff_seconds: [60, 300, 1500]   # 1 min -> 5 min -> 25 min
+
+circuit_breaker:
+  failure_threshold: 3
+  cooldown_minutes: 30
+
+active_learning:
+  weekly_batch_size: 20
+  uncertainty_target_prob: 0.50
+
+retraining:
+  min_new_field_labels: 25
+  validation_forward_months: 3
+  spatial_block_km: 25.0
+  promote_require_precision_k_gain: 0.0
+  promote_max_brier_degradation: 0.0
+
+drift:
+  psi_warn_threshold: 0.25
+  ks_p_warn_threshold: 0.01
+  volume_z_warn_threshold: 3.0
+
+threshold_tuning:
+  target_precision: 0.60
+  require_admin_approval: true
+
+suppression:
+  min_repeated_false_alerts: 3
+  radius_m: 300.0
+  default_expiry_days: 180
+
+boundaries:
+  # Hard invariant: human verification is ALWAYS required for verified_true
+  allow_auto_verify_true: false
+  allow_auto_publish_accusation: false
+  allow_auto_enforcement: false

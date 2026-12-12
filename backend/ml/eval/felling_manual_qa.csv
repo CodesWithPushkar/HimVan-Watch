@@ -1,0 +1,4 @@
+alert_id,lat,lon,area_ha,predicted_cause,conf_score,qa_verdict,qa_actual_cause,qa_notes,reviewer,reviewed_at
+1,30.135,78.145,1.20,felling,0.84,pending,,,,
+2,30.082,78.755,0.65,felling,0.78,pending,,,,
+3,29.622,79.644,0.92,fire,0.91,pending,,,,

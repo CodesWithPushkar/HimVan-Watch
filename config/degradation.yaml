@@ -1,0 +1,57 @@
+# Module M4 (Illegal Felling & Degradation) & M5 (Regeneration)
+preprocessing:
+  s2_max_cloud_cover_pct: 80
+  s2_baseline_0400_offset: 1000
+  scl_drop_classes: [1, 3, 8, 9, 10, 11]
+  scl_low_conf_classes: [2]
+  cos_i_low_conf_threshold: 0.30
+  composite_days_dry: 10
+  composite_days_monsoon: 20
+  baseline_years: 3
+  baseline_doy_window: 20
+  mad_scale_factor: 1.4826
+  mad_sigma_floor: 0.03
+
+sentinel1:
+  db_clip_min: -30.0
+  db_clip_max: 5.0
+  speckle_temporal_count: 3
+  speckle_spatial_kernel: 3
+  baseline_acquisitions: 5
+  steep_slope_weight: 0.5
+
+stage1:
+  optical_z_threshold: -3.0
+  optical_nbr_drop_min: 0.15
+  radar_vh_drop_db: -1.5
+  radar_vv_drop_db: -1.0
+  fusion_window_days: 30
+  morph_opening_size: 3
+  min_area_ha: 0.10
+  min_area_high_conf_ha: 0.05
+  merge_distance_m: 30.0
+  simplify_tolerance_m: 2.0
+
+stage2_causes:
+  landslide_min_slope_deg: 25.0
+  landslide_rain_3d_mm: 50.0
+  felling_min_area_ha: 0.10
+  felling_max_area_ha: 5.0
+  felling_max_road_dist_m: 500.0
+  agri_max_settlement_dist_m: 300.0
+  fire_firms_radius_m: 375.0
+  fire_firms_pre_days: 10
+  fire_firms_post_days: 3
+  fire_dnbr_handoff: 0.27
+
+regeneration_m5:
+  start_year: 2017
+  pre_years: 2
+  rf_clip_min: -0.2
+  rf_clip_max: 1.5
+  control_elev_tol_m: 150.0
+  control_slope_tol_deg: 5.0
+  trend_window_months: 12
+  stagnant_rf_max: 0.25
+  recovered_rf_min: 0.75
+  stagnant_alert_months: 24

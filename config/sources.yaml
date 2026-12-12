@@ -1,0 +1,41 @@
+# External Data Sources & Fallbacks
+sources:
+  firms:
+    base_url: "https://firms.modaps.eosdis.nasa.gov/api/area/csv"
+    fallback_chain:
+      - VIIRS_NOAA20_NRT
+      - VIIRS_SNPP_NRT
+      - VIIRS_NOAA21_NRT
+      - MODIS_NRT
+    timeout_seconds: 20
+
+  sentinel2:
+    primary_stac: "https://earth-search.aws.element84.com/v1"
+    primary_collection: "sentinel-2-l2a"
+    fallback_stac: "https://planetarycomputer.microsoft.com/api/stac/v1"
+    fallback_collection: "sentinel-2-l2a"
+    timeout_seconds: 30
+
+  sentinel1:
+    primary_stac: "https://planetarycomputer.microsoft.com/api/stac/v1"
+    primary_collection: "sentinel-1-rtc"
+    cdse_fallback_catalogue: "https://catalogue.dataspace.copernicus.eu/odata/v1/Products"
+    timeout_seconds: 30
+
+  weather:
+    forecast_url: "https://api.open-meteo.com/v1/forecast"
+    archive_url: "https://archive-api.open-meteo.com/v1/archive"
+    grid_step_deg: 0.1
+    cache_ttl_seconds: 3600
+    timeout_seconds: 25
+
+  static:
+    dem_stac: "https://planetarycomputer.microsoft.com/api/stac/v1"
+    dem_collection: "cop-dem-glo-30"
+    worldcover_collection: "esa-worldcover"
+    hansen_base_url: "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2023-v1.11"
+
+  geocoding:
+    photon_url: "https://photon.komoot.io/api"
+    nominatim_url: "https://nominatim.openstreetmap.org"
+    nominatim_min_gap_seconds: 2.0

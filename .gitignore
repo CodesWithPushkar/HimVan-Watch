@@ -1,0 +1,33 @@
+# Secrets & environment
+.env
+*.env.local
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+
+# Local data & backups (keep data/demo/)
+data/store/
+data/backups/
+data/static/
+data/himvan_demo.db*
+*.log
+
+# Spec, planning & internal docs (keep README.md only at root)
+prompt.md
+DECISIONS.md
+THIRD_PARTY_NOTICES.md
+REUSE_AUDIT.md
+frontend/AGENTS.md
+
+# Local archives
+*.zip

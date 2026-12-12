@@ -1,0 +1,22 @@
+name: Nightly Evaluation Report
+
+on:
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r backend/requirements.txt
+      - run: python -m backend.scripts.bootstrap
+      - run: python -m backend.scripts.evaluate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-report
+          path: backend/ml/eval/evaluation_report.md

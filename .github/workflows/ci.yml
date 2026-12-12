@@ -1,0 +1,67 @@
+name: HimVan Watch CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r backend/requirements.txt
+      - run: pytest backend/tests -v
+      - run: python -m backend.scripts.evaluate
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm test
+      - run: npm run build
+
+  e2e-playwright:
+    needs: [backend-tests, frontend-build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r backend/requirements.txt
+      - run: python -m backend.scripts.bootstrap
+      - working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install chromium --with-deps
+          npm run build
+      - name: Run full-stack Playwright E2E
+        run: |
+          uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 &
+          API_PID=$!
+          (cd frontend && npx next start -H 127.0.0.1 -p 3100) &
+          WEB_PID=$!
+          trap "kill $API_PID $WEB_PID || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/api/v1/health && curl -fsS http://127.0.0.1:3100/; then
+              break
+            fi
+            sleep 1
+          done
+          cd frontend
+          E2E_BASE_URL=http://127.0.0.1:3100 npm run test:e2e

@@ -1,0 +1,55 @@
+# Scheduler Cadences (APScheduler / Celery Beat)
+timezone: "Asia/Kolkata"
+
+jobs:
+  ingest_firms_and_m1:
+    interval_minutes: 15
+    enabled: true
+  fire_spread_nowcast:
+    interval_minutes: 30
+    event_triggered: true
+    enabled: true
+  ingest_weather:
+    interval_minutes: 60
+    enabled: true
+  satellite_degradation_check:
+    interval_hours: 6
+    enabled: true
+  fire_risk_inference:
+    cron_hour: 2
+    cron_minute: 0
+    enabled: true
+  burn_scar_confirmation:
+    cron_hour: 3
+    cron_minute: 0
+    enabled: true
+  escalation_check:
+    interval_minutes: 15
+    enabled: true
+  daily_brief:
+    cron_hour: 7
+    cron_minute: 0
+    enabled: true
+  source_health_check:
+    interval_minutes: 5
+    enabled: true
+  active_learning_selection:
+    day_of_week: "mon"
+    cron_hour: 4
+    enabled: true
+  drift_and_thresholds:
+    day_of_week: "sun"
+    cron_hour: 4
+    enabled: true
+  regeneration_update:
+    day: 1
+    cron_hour: 3
+    enabled: true
+  classifier_retrain:
+    day: 2
+    cron_hour: 2
+    enabled: true
+  backup_and_retention:
+    cron_hour: 1
+    cron_minute: 30
+    enabled: true
