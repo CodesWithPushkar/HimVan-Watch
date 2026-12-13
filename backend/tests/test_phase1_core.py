@@ -183,3 +183,18 @@ def test_health_deep_and_doctor(client):
 
     doc = run_doctor()
     assert "checks" in doc
+
+
+def test_normalize_database_url_for_neon():
+    from backend.app.db.session import normalize_database_url
+
+    assert normalize_database_url(
+        "postgresql://user:pass@ep-cool-123.us-east-2.aws.neon.tech/neondb?sslmode=require"
+    ) == "postgresql+psycopg://user:pass@ep-cool-123.us-east-2.aws.neon.tech/neondb?sslmode=require"
+    assert normalize_database_url(
+        "postgres://user:pass@ep-cool-123.aws.neon.tech/neondb?sslmode=require"
+    ) == "postgresql+psycopg://user:pass@ep-cool-123.aws.neon.tech/neondb?sslmode=require"
+    assert normalize_database_url(
+        "postgresql+psycopg://user:pass@host/db"
+    ) == "postgresql+psycopg://user:pass@host/db"
+    assert normalize_database_url("sqlite:///data/himvan_demo.db") == "sqlite:///data/himvan_demo.db"
